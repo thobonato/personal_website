@@ -38,7 +38,7 @@ const projects: Project[] = [
     title: "CypressMFA",
     description: "Gesture-driven auth",
     url: "https://devpost.com/software/cypress-mfa",
-    tech: ["3rd Place"],
+    tech: ["2nd Place"],
     event: "PennApps",
   },
   {
