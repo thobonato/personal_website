@@ -223,7 +223,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="px-8 py-4 text-xs text-center opacity-60">
-        Copyright © 2025 Thomaz Bonato.
+        Copyright © 2026 Thomaz Bonato.
       </footer>
     </div>
   );
