@@ -29,7 +29,7 @@ const licenses = fs
   .join("\n");
 fs.writeFileSync(
   process.argv[2] || "Compare.html",
-  '<!doctype html><html lang="en"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="frame-src https://www.shine.vc https://root.vc https://www.marshall.usc.edu https://useforgeui.vercel.app"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thomaz Bonato • Macintosh</title><style>' +
+  '<!doctype html><html lang="en"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="frame-src &apos;none&apos;"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thomaz Bonato • Macintosh</title><style>' +
     css +
     "</style><!--" +
     licenses +

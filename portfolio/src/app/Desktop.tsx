@@ -3,9 +3,9 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Shelf, inspect, ObjectArt, Detail, projects } from "./Portfolio";
 import { sound } from "./Sounds";
 import { Globe, cities } from "./Globe";
-import { Experience, BrowserWindow, bookmarks } from "./Experience";
+import { Experience } from "./Experience";
 import { Volume2, VolumeX } from "lucide-react";
-const names = ["About me", "Projects", "Experience", "Globe", "Navigator"];
+const names = ["About me", "Projects", "Experience", "Globe"];
 function Pixel({ n }: { n: number }) {
   return (
     <svg
@@ -34,21 +34,13 @@ function Pixel({ n }: { n: number }) {
           <path d="M6 2h13l7 7v21H6z" />
           <path d="M19 2v7h7M10 13h12m-12 4h12m-12 4h12m-12 4h7" fill="none" />
         </>
-      ) : n === 3 ? (
+      ) : (
         <>
           <circle cx="16" cy="16" r="14" fill="#629cf3" />
           <path
             fill="#a3e370"
             d="M5 8l5-4 8-1 1 4-5 5-2 4-7-3zm7 8 7 1 4 3-4 4-3 5-2-6-3-4zm13-9 4 6-3 3-4-5z"
           />
-        </>
-      ) : (
-        <>
-          <path d="M1 4h30v24H1z" fill="#e2e2df" />
-          <path d="M2 8h28M5 6h22" />
-          <path d="M3 10h26v16H3z" fill="#314fa9" />
-          <path d="M7 23l7-11 6 8 5-6 2 10z" fill="#72d3dc" />
-          <path d="M18 11h5v5h-5z" fill="#fffca3" />
         </>
       )}
     </svg>
@@ -146,8 +138,6 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
     moved: boolean;
   } | null>(null);
   const resize = useRef<{ x: number; y: number; b: DOMRect } | null>(null);
-  const [travel, nav] = useState({ list: [-1], cursor: 0 });
-  const job = travel.list[travel.cursor];
   useEffect(() => {
     if (!boot) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -203,14 +193,6 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
   function zoomWindow(n: number) {
     roll((a) => a.filter((k) => k !== n));
     expand((z) => (z === n ? -1 : n));
-  }
-  function visit(j: number) {
-    nav((h) =>
-      h.list[h.cursor] === j
-        ? h
-        : { list: [...h.list.slice(0, h.cursor + 1), j], cursor: h.cursor + 1 },
-    );
-    showWindow(4);
   }
   function showWindow(n: number) {
     roll((a) => a.filter((k) => k !== n));
@@ -311,7 +293,7 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
     place((p) => ({ ...p, [d.n]: { x, y } }));
   }
   const titles = [...names];
-  titles[4] = job === -1 ? "Navigator" : "Navigator — " + bookmarks[job].name;
+
   useEffect(() => {
     const keepVisible = () => {
       const pane = document.querySelector(".w" + top);
@@ -325,8 +307,8 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
     };
     const frame = requestAnimationFrame(keepVisible);
     return () => cancelAnimationFrame(frame);
-  }, [selected, job, rolled, top, zoom, sizes]);
-  const choices = [[0, 4], [1, 2, 3], [...stack].reverse(), []];
+  }, [selected, rolled, top, zoom, sizes]);
+  const choices = [[0], [1, 2, 3], [...stack].reverse(), []];
   return (
     <main
       data-skin="0"
@@ -425,6 +407,26 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
                     {titles[j]}
                   </button>
                 ))}
+                {n === 0 && (
+                  <>
+                    <a
+                      href="https://github.com/thobonato"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenu(-1)}
+                    >
+                      GitHub ↗
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/thobonato/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenu(-1)}
+                    >
+                      LinkedIn ↗
+                    </a>
+                  </>
+                )}
                 {n === 2 && (
                   <button
                     onClick={() => {
@@ -621,12 +623,12 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
                     >
                       ← Projects
                     </button>
-                    <Detail n={selected} move={setProject} browse={visit} />
+                    <Detail n={selected} move={setProject} />
                   </>
                 )
               ) : n === 2 ? (
-                <Experience visit={visit} />
-              ) : n === 3 ? (
+                <Experience />
+              ) : (
                 <Globe
                   preview={() => {
                     view(true);
@@ -637,23 +639,6 @@ export default function Desktop({ initial = 0 }: { initial?: number }) {
                     setCity(n);
                     wallpaper(true);
                   }}
-                />
-              ) : (
-                <BrowserWindow
-                  key={job}
-                  index={job}
-                  visit={visit}
-                  prev={travel.cursor > 0}
-                  next={travel.cursor < travel.list.length - 1}
-                  step={(d) =>
-                    nav((h) => ({
-                      ...h,
-                      cursor: Math.min(
-                        h.list.length - 1,
-                        Math.max(0, h.cursor + d),
-                      ),
-                    }))
-                  }
                 />
               )}
             </div>

@@ -52,15 +52,7 @@ export function ObjectArt({ n }: { n: number }) {
     />
   );
 }
-export function Detail({
-  n,
-  move,
-  browse,
-}: {
-  browse: (n: number) => void;
-  n: number;
-  move: (n: number) => void;
-}) {
+export function Detail({ n, move }: { n: number; move: (n: number) => void }) {
   const [name, desc, note, url] = projects[n];
   const start = useRef(0);
   return (
@@ -103,7 +95,12 @@ export function Detail({
         <p>{desc}</p>
         {note && <small>{note}</small>}
         {url && (
-          <button className="projectLink" onClick={() => browse(n + 8)}>
+          <a
+            className="projectLink"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {
               [
                 "See the code",
@@ -115,7 +112,7 @@ export function Detail({
               ][n]
             }{" "}
             <ArrowUpRight size={15} />
-          </button>
+          </a>
         )}
       </div>
     </div>

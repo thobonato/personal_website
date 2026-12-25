@@ -8,10 +8,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <meta
-          httpEquiv="Content-Security-Policy"
-          content="frame-src https://www.shine.vc https://root.vc https://www.marshall.usc.edu https://useforgeui.vercel.app"
-        />
+        <meta httpEquiv="Content-Security-Policy" content="frame-src 'none'" />
       </head>
       <body>{children}</body>
     </html>
