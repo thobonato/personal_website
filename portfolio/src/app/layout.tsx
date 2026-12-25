@@ -1,24 +1,16 @@
-import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "thomaz.sys",
-  description: "portfolio",
+export const metadata = {
+  title: "Thomaz Bonato",
+  description:
+    "Engineer and researcher from São Paulo. Projects, experience and places I’ve lived.",
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content="frame-src 'none'" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

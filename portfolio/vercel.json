@@ -1,0 +1,1 @@
+{"framework":null,"installCommand":"npm ci","buildCommand":"npm run build","outputDirectory":"build"}
