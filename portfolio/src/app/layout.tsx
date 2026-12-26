@@ -6,9 +6,16 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content="frame-src 'none'" />
+        {/* Hide the startup screen on repeat visits before anything is painted. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("tb-desktop"))document.documentElement.dataset.returning=""}catch{}',
+          }}
+        />
       </head>
       <body>{children}</body>
     </html>
